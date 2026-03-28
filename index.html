@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wine Pitch Agent</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">Wine Sales Targeting Agent</p>
+      <h1>Find the best clients to pitch a bottle to.</h1>
+      <p class="lede">Upload the three workbooks, enter a product name or HED code, and get a ranked client table with transparent reasoning and citations.</p>
+    </section>
+    <section class="workspace">
+      <form id="analysis-form" class="panel form-panel">
+        <div class="field">
+          <label for="product-query">Target product</label>
+          <input id="product-query" name="product_query" type="text" placeholder="e.g. Tignanello 2004 or HED12345" required>
+        </div>
+        <div class="file-grid">
+          <label class="file-card">
+            <span>Workbook uploads</span>
+            <small>Upload one, two, or all three files at once. Files with `Clients`, `Inventory`, or `Sales` in the filename replace the retained version for that slot.</small>
+            <input id="uploaded-files" name="uploaded_files" type="file" accept=".xls,.xlsx" multiple>
+          </label>
+        </div>
+        <section class="retained-files">
+          <div class="retained-header">
+            <span>Retained workbook state</span>
+            <button id="refresh-state" type="button" class="secondary-button">Refresh</button>
+          </div>
+          <div id="retained-status" class="retained-status"></div>
+        </section>
+        <label class="toggle">
+          <input id="enable-internet" name="enable_internet" type="checkbox" checked>
+          <span>Allow internet enrichment for tasting notes, scores, and style.</span>
+        </label>
+        <div id="choice-panel" class="choice-panel hidden">
+          <p class="choice-title">Multiple product matches found</p>
+          <div id="choice-options" class="choice-options"></div>
+        </div>
+        <button id="submit-button" type="submit">Analyze Pitch Candidates</button>
+        <p id="status-line" class="status-line"></p>
+      </form>
+      <section class="panel result-panel">
+        <div class="result-topline">
+          <p class="result-label">Analysis</p>
+          <span id="resolved-pill" class="resolved-pill hidden"></span>
+        </div>
+        <article id="report" class="report empty"><p>Your ranked pitch table will appear here.</p></article>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
